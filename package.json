@@ -1,0 +1,39 @@
+{
+  "name": "html-a11y-seo-auditor",
+  "displayName": "HTML A11y & SEO Auditor",
+  "description": "Lighthouse-style accessibility, SEO and best-practice audits for HTML while you type: 40+ checks (WCAG contrast, labels, alt text, headings, ARIA, meta tags, Open Graph, structured data, render-blocking scripts), quick fixes, Google/social previews and a workspace report.",
+  "version": "1.0.0",
+  "publisher": "imudaypamu",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": { "color": "#0f5132", "theme": "dark" },
+  "repository": { "type": "git", "url": "https://github.com/Imudaypamu/html-a11y-seo-auditor.git" },
+  "bugs": { "url": "https://github.com/Imudaypamu/html-a11y-seo-auditor/issues" },
+  "homepage": "https://github.com/Imudaypamu/html-a11y-seo-auditor#readme",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Linters", "Visualization", "Other"],
+  "keywords": ["accessibility", "a11y", "wcag", "seo", "html", "lighthouse", "aria", "open graph", "meta tags", "lint"],
+  "main": "./extension.js",
+  "activationEvents": ["onLanguage:html"],
+  "contributes": {
+    "commands": [
+      { "command": "htmlAudit.auditFile", "title": "Audit This File", "category": "HTML Audit", "icon": "$(checklist)" },
+      { "command": "htmlAudit.workspace", "title": "Audit Workspace", "category": "HTML Audit" },
+      { "command": "htmlAudit.openSample", "title": "Open Sample Page", "category": "HTML Audit" }
+    ],
+    "menus": {
+      "editor/title": [{ "command": "htmlAudit.auditFile", "when": "resourceLangId == html", "group": "navigation@9" }],
+      "explorer/context": [{ "command": "htmlAudit.auditFile", "when": "resourceExtname =~ /\\.html?$/", "group": "z_audit@1" }]
+    },
+    "configuration": {
+      "title": "HTML A11y & SEO Auditor",
+      "properties": {
+        "htmlAudit.diagnostics": { "type": "boolean", "default": true, "description": "Show audit findings in the Problems panel." },
+        "htmlAudit.minSeverity": { "type": "string", "default": "warning", "enum": ["critical", "serious", "warning", "info"], "description": "Lowest severity reported as a diagnostic." },
+        "htmlAudit.disabledRules": { "type": "array", "items": { "type": "string" }, "default": [], "description": "Rule codes to hide from diagnostics, e.g. [\"S004\", \"B005\"]." },
+        "htmlAudit.maxFiles": { "type": "number", "default": 2000, "description": "Maximum HTML files audited in the workspace report." }
+      }
+    }
+  },
+  "scripts": { "test": "node test/run.js", "package": "npx @vscode/vsce package" }
+}
