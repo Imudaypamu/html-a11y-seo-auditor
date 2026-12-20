@@ -1,5 +1,7 @@
 # ♿ HTML A11y & SEO Auditor
 
+© 2026 Imudaypamu · Source: [github.com/Imudaypamu/html-a11y-seo-auditor](https://github.com/Imudaypamu/html-a11y-seo-auditor)
+
 ![VS Code](https://img.shields.io/badge/VS%20Code-%5E1.85-007ACC?logo=visualstudiocode) ![License](https://img.shields.io/badge/license-MIT-green) ![Dependencies](https://img.shields.io/badge/runtime%20deps-0-brightgreen) ![WCAG](https://img.shields.io/badge/WCAG-2.1%20AA-purple)
 
 **Lighthouse-style audits for HTML, inside the editor and while you type.** No browser, server or build step. HTML A11y & SEO Auditor checks accessibility (WCAG 2.1 AA), SEO and best practices, scores each category 0–100, previews how the page looks in Google and on social media, and fixes common problems with one click.
@@ -102,5 +104,5 @@ Workflow: `feature/*` → `develop` → `release` → `main` (tagged `vX.Y.Z`).
 
 ## License
 
-[MIT](LICENSE) © Imudaypamu
+[MIT](LICENSE) · © 2026 Imudaypamu · Source: [github.com/Imudaypamu/html-a11y-seo-auditor](https://github.com/Imudaypamu/html-a11y-seo-auditor)
 <!-- common:end -->
